@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DreamQuest - A premium, highly interactive to-do list manager powered by HTML, CSS, and Vanilla JavaScript.">
+  <title>DreamQuest | Productivity Reimagined</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic Theme Background Gradient Filter -->
+  <svg style="position: absolute; width: 0; height: 0;" width="0" height="0">
+    <defs>
+      <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="hsl(255, 85%, 62%)" />
+        <stop offset="100%" stop-color="hsl(320, 80%, 60%)" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- Logo SVG Check/Star -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <span class="logo-text">DreamQuest</span>
+      </div>
+
+      <!-- Quick Navigation Filter Links -->
+      <nav class="nav-section">
+        <span class="section-title">Navigation</span>
+        
+        <a id="nav-all" class="nav-link active" data-filter="all">
+          <div class="nav-link-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>All Tasks</span>
+          </div>
+          <span id="badge-all" class="badge">0</span>
+        </a>
+        
+        <a id="nav-active" class="nav-link" data-filter="active">
+          <div class="nav-link-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Active</span>
+          </div>
+          <span id="badge-active" class="badge">0</span>
+        </a>
+        
+        <a id="nav-completed" class="nav-link" data-filter="completed">
+          <div class="nav-link-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Completed</span>
+          </div>
+          <span id="badge-completed" class="badge">0</span>
+        </a>
+
+        <a id="nav-overdue" class="nav-link" data-filter="overdue">
+          <div class="nav-link-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Overdue</span>
+          </div>
+          <span id="badge-overdue" class="badge">0</span>
+        </a>
+      </nav>
+
+      <!-- Category Filter Links -->
+      <div class="nav-section">
+        <span class="section-title">Categories</span>
+        <div id="categories-container" class="categories-list">
+          <!-- Categories loaded dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Theme Switch & Quick Settings in Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="theme-card">
+          <span class="theme-card-text">Light Mode</span>
+          <div id="theme-toggle" class="toggle-switch" role="button" aria-label="Toggle Light/Dark Theme"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      
+      <!-- Upper Navigation / Header -->
+      <header class="main-header">
+        <div class="header-welcome">
+          <h1 id="welcome-title">DreamQuest Dashboard</h1>
+          <p id="current-date-text">Tuesday, June 9</p>
+        </div>
+      </header>
+
+      <!-- Dashboard Stats Panel -->
+      <section class="stats-dashboard" aria-label="Task Stats">
+        <div class="progress-card">
+          <div class="progress-info">
+            <h2 class="progress-title">Your Progress</h2>
+            <p id="progress-text-desc" class="progress-desc">Keep going! You're making progress on your tasks today.</p>
+          </div>
+          <div class="progress-visual">
+            <svg class="progress-svg" viewBox="0 0 80 80">
+              <circle class="progress-bg-circle" cx="40" cy="40" r="36" />
+              <circle id="stat-progress-circle" class="progress-bar-circle" cx="40" cy="40" r="36" />
+            </svg>
+            <div id="progress-percentage-label" class="progress-percentage">0%</div>
+          </div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat-box">
+            <div class="stat-box-left">
+              <span class="stat-label">Pending</span>
+              <span id="stat-pending-count" class="stat-val">0</span>
+            </div>
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-left">
+              <span class="stat-label">Completed</span>
+              <span id="stat-completed-count" class="stat-val">0</span>
+            </div>
+            <div class="stat-icon" style="color: var(--success);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search, Sorting, Filtering & Add Button Row -->
+      <section class="action-row" aria-label="Controls">
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="task-search-input" class="search-input" placeholder="Search tasks...">
+        </div>
+
+        <div class="filter-actions">
+          <select id="sort-selector" class="select-filter" aria-label="Sort Tasks">
+            <option value="date-created-desc">Newest First</option>
+            <option value="date-created-asc">Oldest First</option>
+            <option value="due-date-asc">Due Date (Soonest)</option>
+            <option value="priority-desc">Priority (High to Low)</option>
+            <option value="priority-asc">Priority (Low to High)</option>
+          </select>
+          
+          <button id="add-task-btn" class="btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Task Viewport / List Container -->
+      <section id="tasks-viewport-container" class="tasks-viewport" aria-label="Task List">
+        <!-- Rendered dynamically by JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Task Dialog Modal Overlay (Add / Edit Task) -->
+  <div id="task-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-heading">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title-heading" class="modal-title">New Task</h2>
+        <button id="close-modal-btn" class="action-btn" type="button" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="task-form" class="modal-body" novalidate>
+        <input type="hidden" id="edit-task-id">
+        
+        <!-- Task Name -->
+        <div class="form-group">
+          <label for="task-title-input">Task Title *</label>
+          <input type="text" id="task-title-input" class="form-input" placeholder="What needs to be done?" required autocomplete="off">
+        </div>
+
+        <!-- Task Description -->
+        <div class="form-group">
+          <label for="task-desc-input">Description</label>
+          <input type="text" id="task-desc-input" class="form-input" placeholder="Add details or notes..." autocomplete="off">
+        </div>
+
+        <!-- Row: Category & Due Date -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="task-category-input">Category</label>
+            <select id="task-category-input" class="form-input">
+              <!-- Dynamically populated by JS -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="task-due-input">Due Date</label>
+            <input type="date" id="task-due-input" class="form-input">
+          </div>
+        </div>
+
+        <!-- Priority Selector Grid -->
+        <div class="form-group">
+          <label>Priority</label>
+          <div class="priority-selector">
+            <div class="priority-option selected" data-val="low" role="radio" aria-checked="true">Low</div>
+            <div class="priority-option" data-val="medium" role="radio" aria-checked="false">Medium</div>
+            <div class="priority-option" data-val="high" role="radio" aria-checked="false">High</div>
+          </div>
+          <input type="hidden" id="task-priority-input" value="low">
+        </div>
+
+        <!-- Subtasks List Editor -->
+        <div class="form-group subtasks-editor-section">
+          <label>Subtasks</label>
+          <div id="subtasks-editor-list" class="subtasks-editor-list">
+            <!-- Subtask input elements added here by JS -->
+          </div>
+          <button id="add-subtask-field-btn" class="subtask-add-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Subtask</span>
+          </button>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="modal-footer">
+          <button id="cancel-task-btn" class="btn-secondary" type="button">Cancel</button>
+          <button id="submit-task-btn" class="btn-primary" type="submit">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dynamic Notification Toasts Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
